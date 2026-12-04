@@ -4,236 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skryfon Labs</title>
-<meta name="description" content="Skryfon Labs lists the open-source work of Skryfon Private Limited.">
+<meta name="description" content="Skryfon Labs lists the open-source work of Skryfon Private Limited: GoStrata, Bonesmith and Employee 360.">
+<meta name="theme-color" content="#f2eee4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://skryfonlabs.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skryfon Labs">
+<meta property="og:title" content="Skryfon Labs: software we build in the open">
+<meta property="og:description" content="The open-source work of Skryfon Private Limited: GoStrata, Bonesmith and Employee 360.">
+<meta property="og:url" content="https://skryfonlabs.com/">
+<meta property="og:image" content="https://skryfonlabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skryfon Labs: software we build in the open">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skryfon Labs: software we build in the open">
+<meta name="twitter:description" content="The open-source work of Skryfon Private Limited.">
+<meta name="twitter:image" content="https://skryfonlabs.com/og.png">
+<!-- Analytics is off. To enable GoatCounter, put your site code in content (e.g. "skryfonlabs"). -->
+<meta name="goatcounter" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>
-:root{
-  --bg:#f2eee4; --panel:#faf7f0; --ink:#17150f; --muted:#6b665a; --line:#d6d0c0;
-  --red:#e4412a; --green:#1f5a43; --code:#17150f; --codetext:#ece6d6;
-}
-:root[data-theme="dark"]{--bg:#13120e;--panel:#1b1a15;--ink:#efe9d8;--muted:#9a9483;--line:#2e2c24;--red:#ff6347;--green:#6fcf9f;--code:#0c0b08;--codetext:#ece6d6}
-body,nav,.panel,.tw,.sheet,.ticker,.btn{transition:background-color .35s,color .35s,border-color .35s}
-.tgl{width:30px;height:30px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:color .2s,transform .2s}
-.tgl:hover{color:var(--ink);transform:translateY(-2px)}
-.tgl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.tgl .moon{display:none}
-:root[data-theme="dark"] .tgl .sun{display:none}
-:root[data-theme="dark"] .tgl .moon{display:block}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.mono{font-family:'IBM Plex Mono',monospace}
-::selection{background:var(--red);color:#fff}
-
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.035em;display:flex;align-items:baseline;gap:6px}
-.logo em{font-style:normal;color:var(--red)}
-.links{display:flex;gap:26px;align-items:center;font-size:14px}
-.links a{color:var(--muted);transition:color .2s;position:relative}
-.links a:hover{color:var(--ink)}
-.links .gh{color:var(--muted);width:30px;height:30px;display:grid;place-items:center;transition:color .2s,transform .2s}
-.links .gh svg{width:18px;height:18px}
-.links .gh:hover{color:var(--ink);transform:translateY(-2px)}
-@media(max-width:760px){.links a:not(.gh){display:none}}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-#field{position:absolute;inset:0;width:100%;height:100%}
-.hero-inner{position:relative;padding:130px 16px 90px;pointer-events:none}
-.hero-inner .btns{pointer-events:auto}
-.kicker{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
-.kicker::before{content:"";width:28px;height:1px;background:var(--red)}
-h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(44px,8.5vw,112px);line-height:.98;letter-spacing:-.04em;margin:26px 0 28px;max-width:980px}
-h1 em{color:var(--red);font-style:normal}
-.sub{max-width:520px;color:var(--muted);font-size:clamp(16px,2vw,19px);margin-bottom:36px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:14px 26px;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:.25s;display:inline-flex;gap:10px;align-items:center}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn.solid:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn.line:hover{background:var(--ink);color:var(--bg)}
-.btn span{transition:transform .25s}.btn:hover span{transform:translateX(4px)}
-.ticker{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line);background:var(--bg);overflow:hidden;white-space:nowrap;padding:12px 0}
-.ticker div{display:inline-block;will-change:transform;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted)}
-.ticker b{color:var(--red);font-weight:500;margin:0 14px}
-
-/* sections */
-section{padding:110px 0;border-bottom:1px solid var(--line)}
-.head{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:56px}
-@media(max-width:700px){.head{grid-template-columns:1fr;gap:10px}}
-.num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--red);padding-top:14px}
-h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-.035em}
-.head p{color:var(--muted);max-width:520px;margin-top:16px}
-
-/* project index */
-.proj{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:70px 1.1fr 2fr 130px 40px;gap:20px;align-items:center;padding:30px 12px;border-bottom:1px solid var(--line);position:relative;transition:padding .35s,background .3s}
-.row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.7,0,.2,1);z-index:0}
-.row>*{position:relative;z-index:1;transition:color .3s}
-.row:hover::before{transform:scaleY(1)}
-.row:hover>*{color:var(--bg)}
-.row:hover .tagl{border-color:var(--bg)}
-.row .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
-.row h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.03em}
-.row p{color:var(--muted);font-size:15px}
-.tagl{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid var(--line);padding:4px 10px;text-align:center;justify-self:start}
-.row .ar{font-size:24px;transition:transform .3s}.row:hover .ar{transform:translate(4px,-4px)}
-@media(max-width:900px){.row{grid-template-columns:1fr auto;gap:8px}.row .n,.row p,.row .tagl{grid-column:1/-1}}
-
-/* spec sheets */
-.tabs{display:flex;border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto;margin-bottom:28px}
-.tab{padding:12px 24px;background:none;border:0;border-right:1px solid var(--line);font:500 14px 'Plus Jakarta Sans',sans-serif;color:var(--muted);cursor:pointer;transition:.2s}
-.tab:last-child{border-right:0}
-.tab.on{background:var(--ink);color:var(--bg)}
-.sheet{display:none;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--panel)}
-.sheet.on{display:grid;animation:fade .5s}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}}
-@media(max-width:800px){.sheet.on{grid-template-columns:1fr}}
-.spec{border-right:1px solid var(--line)}
-@media(max-width:800px){.spec{border-right:0;border-bottom:1px solid var(--line)}}
-.spec dl>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:15px 24px;border-bottom:1px solid var(--line);font-size:14.5px}
-.spec dl>div:last-child{border-bottom:0}
-.spec dt{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);padding-top:2px}
-.side{padding:24px;display:flex;flex-direction:column;gap:20px}
-.side h4{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid var(--line);padding:4px 10px;background:var(--bg)}
-.term{background:var(--code);color:var(--codetext);font-family:'IBM Plex Mono',monospace;font-size:13px;padding:18px 20px;position:relative;overflow-x:auto;line-height:1.8}
-.term .c{color:#8b8571}
-.term .p{color:var(--red)}
-.copy{position:absolute;top:10px;right:10px;background:none;border:1px solid #4a463a;color:#bdb6a2;font:12px 'IBM Plex Mono',monospace;padding:3px 9px;cursor:pointer}
-.copy:hover{border-color:var(--red);color:var(--red)}
-
-/* tables */
-.tw{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-table.stack{min-width:760px}
-th,td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--line)}
-th{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-tr:last-child td{border-bottom:0}
-tbody tr{transition:background .2s}tbody tr:hover{background:var(--bg)}
-td:first-child{font-weight:500}
-.st{font-family:'IBM Plex Mono',monospace;font-size:12.5px;display:inline-flex;gap:8px;align-items:center}
-.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.st.ok{--c:var(--green)}.st.wip{--c:#d9a21b}.st.plan{--c:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.two>*,.sheet>*,.row>*,.head>*{min-width:0}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-.sub2{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px}
-
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
-@media(max-width:800px){.nums{grid-template-columns:1fr 1fr}}
-.nums div{padding:34px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
-.nums strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:56px;line-height:1;letter-spacing:-.04em}
-.nums span{font-size:14px;color:var(--muted)}
-
-/* faq */
-details{border-bottom:1px solid var(--line);padding:22px 0}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px;letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:'IBM Plex Mono',monospace;color:var(--red);transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);max-width:680px;margin-top:12px}
-
-/* cta + footer */
-.cta{padding:130px 0;text-align:center}
-.cta h2{font-size:clamp(40px,8vw,100px)}
-.cta h2 em{color:var(--red)}
-.cta p{color:var(--muted);margin:22px auto 34px;max-width:480px}
-.cta .btns{justify-content:center}
-footer{padding:36px 0;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a:hover{color:var(--red)}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
-.reveal.in{opacity:1;transform:none}
-.hero-inner>*{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
-.hero-inner>*:nth-child(2){animation-delay:.1s}.hero-inner>*:nth-child(3){animation-delay:.2s}.hero-inner>*:nth-child(4){animation-delay:.3s}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-
-/* mobile */
-.cta h2 em{font-style:normal}
-.st{white-space:nowrap}
-footer a{padding:10px 0;display:inline-block}
-.copy{padding:7px 12px}
-.spec dd a{display:inline-block;padding:6px 0}
-@media(max-width:900px){
-  .row{grid-template-columns:1fr auto;grid-template-areas:"n n" "t a" "p p" "g g";gap:6px 12px;padding:24px 4px}
-  .row .n{grid-area:n}.row h3{grid-area:t}.row .ar{grid-area:a;align-self:start}.row p{grid-area:p}.row .tagl{grid-area:g;margin-top:6px}
-  .row:hover::before{transform:scaleY(0)}.row:hover>*{color:inherit}.row:hover .n,.row:hover p{color:var(--muted)}
-}
-@media(max-width:700px){
-  section{padding:68px 0}
-  .head{margin-bottom:36px}
-  .num{padding-top:0}
-  .hero-inner{padding:110px 16px 90px}
-  .kicker{font-size:12px}
-  .tabs{width:100%}
-  .tab{flex:1;padding:12px 8px;font-size:13px;white-space:nowrap}
-  .spec dl>div{grid-template-columns:1fr;gap:2px;padding:13px 16px}
-  .side{padding:16px}
-  .nums strong{font-size:44px}
-  .nums div{padding:24px 16px}
-  th,td{padding:12px 14px}
-  .tw table.stack{min-width:0}
-  .stack thead{display:none}
-  .stack tbody tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
-  .stack tbody tr:last-child{border-bottom:0}
-  .stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:6px 16px;text-align:right;overflow-wrap:anywhere}
-  .stack td::before{content:attr(data-l);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:left;flex:none;padding-top:2px}
-  .stack td:first-child{font-size:17px;font-weight:600}
-  summary{font-size:19px}
-  .cta{padding:84px 0}
-  .btns .btn{flex:1;justify-content:center}
-  footer .wrap{flex-direction:column;gap:6px}
-}
-@media(max-width:380px){
-  .logo{font-size:26px}
-  h1{letter-spacing:-.035em}
-  .tab{font-size:12px;padding:12px 4px}
-}
-
-/* extra motion */
-.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.links{position:relative}
-.ind{position:absolute;left:0;top:calc(50% + 14px);height:2px;width:0;background:var(--red);opacity:0;transition:transform .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1),opacity .3s;pointer-events:none}
-.links a.act{color:var(--ink)}
-@media(max-width:760px){.ind{display:none}}
-.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
-.wi{display:inline-block;transform:translateY(112%);transition:transform .95s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms)}
-.in .wi{transform:none}
-.ch.h{opacity:0}
-.ch.cur{box-shadow:2px 0 0 var(--red)}
-.ch.cur.blink{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{box-shadow:2px 0 0 transparent}}
-.tw tbody tr{opacity:0;transform:translateY(14px);transition:opacity .6s calc(var(--i)*70ms) ease,transform .6s calc(var(--i)*70ms) ease,background-color .2s}
-.in tbody tr{opacity:1;transform:none}
-.st.wip::before{animation:dot 2s ease-in-out infinite}
-@keyframes dot{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 28%,transparent)}}
-.peek{position:fixed;left:0;top:0;z-index:40;pointer-events:none;background:var(--red);color:#fff;padding:12px 16px;font:12.5px/1.5 'IBM Plex Mono',monospace;display:flex;flex-direction:column;gap:1px;opacity:0;transition:opacity .2s}
-.peek.on{opacity:1}
-.peek b{font-weight:500;font-size:13px}
-.peek em{font-style:normal;opacity:.8;margin-top:4px}
-.nums div{position:relative;border:0;margin:0}
-.nums div::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:var(--line);transform:scaleY(0);transform-origin:top;transition:transform .9s cubic-bezier(.7,0,.2,1) calc(var(--i)*.15s + .2s)}
-.in .nums div::after,.nums.in div::after{transform:scaleY(1)}
-.nums div:last-child::after{display:none}
-@media(max-width:800px){.nums div:nth-child(2)::after{display:none}.nums div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(prefers-reduced-motion:reduce){.wi{transform:none}.tw tbody tr{opacity:1;transform:none}.nums div::after{transform:none}}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav><i class="prog" id="prog"></i><div class="wrap">
   <a class="logo" href="#top">Skryfon <em>Labs</em></a>
@@ -259,22 +56,29 @@ footer a{padding:10px 0;display:inline-block}
   <div class="ticker"><div id="tk"></div></div>
 </header>
 
+<main id="main" tabindex="-1">
 <section id="projects"><div class="wrap">
   <div class="head reveal"><div class="num">01 / PROJECTS</div>
     <div><h2>Current projects</h2><p>Three open-source projects, each with its own repository and license.</p></div></div>
   <div class="proj reveal">
-    <a class="row" data-k="Go · Clean Architecture · CLI" data-l="MIT" href="https://github.com/skryfon-org/gostrata" target="_blank" rel="noopener">
-      <span class="n">01</span><h3>GoStrata</h3>
+    <div class="row" data-k="Go · Clean Architecture · CLI" data-l="MIT">
+      <span class="n">01</span>
+      <h3><a class="stretch" href="https://gostrata.skryfonlabs.com" target="_blank" rel="noopener">GoStrata</a></h3>
       <p>A modern, production-grade Go Clean Architecture scaffolding and code generator CLI tool.</p>
-      <span class="tagl">MIT</span><span class="ar">↗</span></a>
-    <a class="row" data-k="React 19+ · Storybook · npm" data-l="See repository" href="https://github.com/skryfon-org/bonesmith" target="_blank" rel="noopener">
-      <span class="n">02</span><h3>Bonesmith</h3>
+      <div class="meta"><span class="tagl">MIT</span><a class="repo" href="https://github.com/skryfon-org/gostrata" target="_blank" rel="noopener">GitHub ↗</a><span class="live" data-live="gostrata"></span></div>
+      <span class="ar">↗</span></div>
+    <div class="row" data-k="React 19+ · Storybook · npm" data-l="MIT">
+      <span class="n">02</span>
+      <h3><a class="stretch" href="https://bonesmith.skryfonlabs.com" target="_blank" rel="noopener">Bonesmith</a></h3>
       <p>Scaffolds a ready-to-build React 19+ app or a publishable component library with Storybook.</p>
-      <span class="tagl">CLI · npm</span><span class="ar">↗</span></a>
-    <a class="row" data-k="Go · React · PostgreSQL" data-l="AGPL-3.0" href="https://github.com/skryfon-org/employee-360" target="_blank" rel="noopener">
-      <span class="n">03</span><h3>Employee 360</h3>
+      <div class="meta"><span class="tagl">MIT</span><a class="repo" href="https://github.com/skryfon-org/bonesmith" target="_blank" rel="noopener">GitHub ↗</a><span class="live" data-live="bonesmith"></span></div>
+      <span class="ar">↗</span></div>
+    <div class="row" data-k="Go · React · PostgreSQL" data-l="AGPL-3.0">
+      <span class="n">03</span>
+      <h3><a class="stretch" href="https://employee360.skryfonlabs.com" target="_blank" rel="noopener">Employee 360</a></h3>
       <p>A self-hostable, multi-tenant employee platform for leave, holidays, projects and onboarding.</p>
-      <span class="tagl">AGPL-3.0</span><span class="ar">↗</span></a>
+      <div class="meta"><span class="tagl">AGPL-3.0</span><a class="repo" href="https://github.com/skryfon-org/employee-360" target="_blank" rel="noopener">GitHub ↗</a><span class="live" data-live="employee-360"></span></div>
+      <span class="ar">↗</span></div>
   </div>
 </div></section>
 
@@ -283,34 +87,38 @@ footer a{padding:10px 0;display:inline-block}
     <div><h2>Spec sheets</h2><p>What each project is, what it is built with and how to start it.</p></div></div>
 
   <div class="tabs reveal" role="tablist">
-    <button class="tab on" data-t="gs">GoStrata</button>
-    <button class="tab" data-t="bs">Bonesmith</button>
-    <button class="tab" data-t="e3">Employee 360</button>
+    <button class="tab on" data-t="gs" role="tab" aria-selected="true">GoStrata</button>
+    <button class="tab" data-t="bs" role="tab" aria-selected="false">Bonesmith</button>
+    <button class="tab" data-t="e3" role="tab" aria-selected="false">Employee 360</button>
   </div>
 
-  <div class="sheet on reveal" id="gs">
+  <div class="sheet on reveal" id="gs" role="tabpanel">
     <div class="spec"><dl>
       <div><dt>Type</dt><dd>CLI scaffolder and code generator</dd></div>
-      <div><dt>Language</dt><dd>Go</dd></div>
-      <div><dt>Architecture</dt><dd>Clean Architecture</dd></div>
+      <div><dt>Language</dt><dd>Go (1.22+ to install)</dd></div>
+      <div><dt>Architecture</dt><dd>Clean Architecture: Domain, Usecase, Delivery, Infrastructure</dd></div>
+      <div><dt>Router</dt><dd>Gin (default) or chi</dd></div>
+      <div><dt>Database</dt><dd>PostgreSQL (default), MySQL or SQLite</dd></div>
       <div><dt>License</dt><dd>MIT</dd></div>
+      <div><dt>Latest release</dt><dd data-rel="gostrata">–</dd></div>
       <div><dt>Repository</dt><dd><a href="https://github.com/skryfon-org/gostrata" target="_blank" rel="noopener">skryfon-org/gostrata</a></dd></div>
       <div><dt>Website</dt><dd><a href="https://gostrata.skryfonlabs.com" target="_blank" rel="noopener">gostrata.skryfonlabs.com</a></dd></div>
-      <div><dt>Also</dt><dd>Installer and website repositories</dd></div>
+      <div><dt>Docs</dt><dd><a href="https://www.goclean.cloud/docs/introduction/" target="_blank" rel="noopener">goclean.cloud/docs</a></dd></div>
     </dl></div>
     <div class="side">
-      <div><h4>Stack</h4><div class="chips"><span>Go</span><span>CLI</span><span>Code generation</span></div></div>
-      <div><h4>Get the source</h4><div class="term"><button class="copy">copy</button><span class="c"># clone</span><br><span class="p">$</span> git clone https://github.com/skryfon-org/gostrata.git</div></div>
+      <div><h4>Stack</h4><div class="chips"><span>Go</span><span>Gin / chi</span><span>GORM</span><span>PostgreSQL</span><span>Viper</span><span>Zerolog</span><span>Docker</span></div></div>
+      <div><h4>Install</h4><div class="term"><button class="copy">copy</button><span class="c"># install the CLI</span><br><span class="p">$</span> go install github.com/skryfon-org/gostrata@latest<br><span class="c"># create a project</span><br><span class="p">$</span> gostrata new my-saas</div></div>
     </div>
   </div>
 
-  <div class="sheet reveal" id="bs">
+  <div class="sheet reveal" id="bs" role="tabpanel">
     <div class="spec"><dl>
       <div><dt>Type</dt><dd>Project scaffolding CLI</dd></div>
       <div><dt>Output</dt><dd>Client-side app or publishable component library with Storybook</dd></div>
       <div><dt>Targets</dt><dd>React 19+</dd></div>
       <div><dt>You choose</dt><dd>Project type, toolchain, UI library, styling, package manager, plus routing and state for apps</dd></div>
-      <div><dt>License</dt><dd>See repository</dd></div>
+      <div><dt>License</dt><dd>MIT</dd></div>
+      <div><dt>Latest release</dt><dd data-rel="bonesmith">–</dd></div>
       <div><dt>Repository</dt><dd><a href="https://github.com/skryfon-org/bonesmith" target="_blank" rel="noopener">skryfon-org/bonesmith</a></dd></div>
       <div><dt>Website</dt><dd><a href="https://bonesmith.skryfonlabs.com" target="_blank" rel="noopener">bonesmith.skryfonlabs.com</a></dd></div>
     </dl></div>
@@ -320,7 +128,7 @@ footer a{padding:10px 0;display:inline-block}
     </div>
   </div>
 
-  <div class="sheet reveal" id="e3">
+  <div class="sheet reveal" id="e3" role="tabpanel">
     <div class="spec"><dl>
       <div><dt>Type</dt><dd>Self-hostable employee platform</dd></div>
       <div><dt>Tenancy</dt><dd>Multi-tenant, every row scoped by tenant_id on the server</dd></div>
@@ -328,6 +136,7 @@ footer a{padding:10px 0;display:inline-block}
       <div><dt>Deploy</dt><dd>Docker Compose or rootless Podman</dd></div>
       <div><dt>Requires</dt><dd>Go 1.26+, Node 24, pnpm 11, Docker</dd></div>
       <div><dt>License</dt><dd>AGPL-3.0</dd></div>
+      <div><dt>Latest release</dt><dd data-rel="employee-360">–</dd></div>
       <div><dt>Repository</dt><dd><a href="https://github.com/skryfon-org/employee-360" target="_blank" rel="noopener">skryfon-org/employee-360</a></dd></div>
       <div><dt>Website</dt><dd><a href="https://employee360.skryfonlabs.com" target="_blank" rel="noopener">employee360.skryfonlabs.com</a></dd></div>
       <div><dt>Status</dt><dd>Early, v0.x. APIs and schema may change</dd></div>
@@ -347,7 +156,7 @@ footer a{padding:10px 0;display:inline-block}
     <thead><tr><th>Project</th><th>Kind</th><th>Main tech</th><th>License</th><th>Self-host</th><th>Website</th></tr></thead>
     <tbody>
       <tr><td data-l="Project">GoStrata</td><td data-l="Kind">CLI generator</td><td data-l="Main tech">Go</td><td data-l="License">MIT</td><td data-l="Self-host">n/a (tool)</td><td data-l="Website"><a href="https://gostrata.skryfonlabs.com" target="_blank" rel="noopener">gostrata.skryfonlabs.com</a></td></tr>
-      <tr><td data-l="Project">Bonesmith</td><td data-l="Kind">CLI scaffolder</td><td data-l="Main tech">React 19+, Storybook</td><td data-l="License">See repo</td><td data-l="Self-host">n/a (tool)</td><td data-l="Website"><a href="https://bonesmith.skryfonlabs.com" target="_blank" rel="noopener">bonesmith.skryfonlabs.com</a></td></tr>
+      <tr><td data-l="Project">Bonesmith</td><td data-l="Kind">CLI scaffolder</td><td data-l="Main tech">React 19+, Storybook</td><td data-l="License">MIT</td><td data-l="Self-host">n/a (tool)</td><td data-l="Website"><a href="https://bonesmith.skryfonlabs.com" target="_blank" rel="noopener">bonesmith.skryfonlabs.com</a></td></tr>
       <tr><td data-l="Project">Employee 360</td><td data-l="Kind">Web platform</td><td data-l="Main tech">Go, React, PostgreSQL</td><td data-l="License">AGPL-3.0</td><td data-l="Self-host">Yes</td><td data-l="Website"><a href="https://employee360.skryfonlabs.com" target="_blank" rel="noopener">employee360.skryfonlabs.com</a></td></tr>
     </tbody></table></div>
 </div></section>
@@ -384,7 +193,7 @@ footer a{padding:10px 0;display:inline-block}
     <div><strong data-n="3">0</strong><span>Open-source projects</span></div>
     <div><strong data-n="2">0</strong><span>Licenses in use (MIT, AGPL-3.0)</span></div>
     <div><strong data-n="3">0</strong><span>Companion project websites</span></div>
-    <div><strong data-n="9">0</strong><span>Public repositories in the org</span></div>
+    <div><strong data-n="7" id="repoCount">0</strong><span>Public repositories in the org</span></div>
   </div>
 </div></section>
 
@@ -399,209 +208,50 @@ footer a{padding:10px 0;display:inline-block}
   </div>
 </div></section>
 
+<section id="contribute"><div class="wrap">
+  <div class="head reveal"><div class="num">07 / CONTRIBUTORS</div>
+    <div><h2>Made by people</h2><p>Everyone who has committed to a Skryfon project. New contributors are welcome.</p></div></div>
+  <div class="contrib reveal">
+    <div class="avatars" id="contribs" aria-live="polite"><span class="muted">Loading contributors…</span></div>
+    <div class="btns">
+      <a class="btn solid" href="https://github.com/search?q=org%3Askryfon-org+label%3A%22good+first+issue%22+state%3Aopen&amp;type=issues" target="_blank" rel="noopener">Good first issues <span>→</span></a>
+      <a class="btn line" href="https://github.com/skryfon-org/employee-360/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing guide</a>
+    </div>
+  </div>
+</div></section>
+
 <div class="cta"><div class="wrap">
   <h2 class="reveal">Build it <em>with us.</em></h2>
   <p class="reveal">Fork a project, open an issue or send a pull request.</p>
   <div class="btns reveal"><a class="btn solid" href="https://github.com/skryfon-org" target="_blank" rel="noopener">Contribute on GitHub <span>→</span></a></div>
 </div></div>
 
-<div class="peek" id="peek"><b></b><span></span><em>Open on GitHub ↗</em></div>
+<div class="peek" id="peek"><b></b><span></span><em>Open website ↗</em></div>
 
-<footer><div class="wrap"><span>© Skryfon Private Limited</span><a href="mailto:skryfon@gmail.com">skryfon@gmail.com</a></div></footer>
+</main>
 
-<script>
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,HOVER=matchMedia("(hover: hover)").matches;
-// theme toggle (light by default)
-document.getElementById('tgl').addEventListener('click',()=>{
-  const r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';
-  r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}
-  window.__readCols&&window.__readCols();
-});
-// ticker
-const items=['GoStrata','Bonesmith','Employee 360','MIT','AGPL-3.0','Go','React','Open source'];
-const tk=document.getElementById('tk');
-const seq=items.map(t=>t+'<b>/</b>').join('');
-tk.innerHTML=seq+seq+seq+seq;
+<footer>
+  <div class="fmark" aria-hidden="true">Skryfon</div>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><a class="logo" href="#top">Skryfon <em>Labs</em></a><p>The open-source work of Skryfon Private Limited.</p></div>
+      <nav aria-label="Project websites"><h4>Websites</h4>
+        <a href="https://gostrata.skryfonlabs.com" target="_blank" rel="noopener">GoStrata</a>
+        <a href="https://bonesmith.skryfonlabs.com" target="_blank" rel="noopener">Bonesmith</a>
+        <a href="https://employee360.skryfonlabs.com" target="_blank" rel="noopener">Employee 360</a></nav>
+      <nav aria-label="Source code"><h4>Source</h4>
+        <a href="https://github.com/skryfon-org" target="_blank" rel="noopener">GitHub organisation</a>
+        <a href="https://github.com/skryfon-org/gostrata/blob/main/LICENSE" target="_blank" rel="noopener">GoStrata license (MIT)</a>
+        <a href="https://github.com/skryfon-org/bonesmith/blob/main/LICENSE" target="_blank" rel="noopener">Bonesmith license (MIT)</a>
+        <a href="https://github.com/skryfon-org/employee-360/blob/main/LICENSE" target="_blank" rel="noopener">Employee 360 license (AGPL-3.0)</a></nav>
+      <nav aria-label="Contact"><h4>Contact</h4>
+        <a href="mailto:skryfon@gmail.com">skryfon@gmail.com</a>
+        <a href="https://skryfon.com" target="_blank" rel="noopener">skryfon.com</a></nav>
+    </div>
+    <div class="fbottom"><span>© <span id="yr">2026</span> Skryfon Private Limited</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
 
-// tabs
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.sheet').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
-  document.getElementById(b.dataset.t).classList.add('in');
-}));
-
-// copy buttons
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
-  const t=b.parentElement.innerText.replace(/^copy\n?/,'').split('\n').filter(l=>!l.startsWith('#')).map(l=>l.replace(/^\$\s*/,'')).join('\n').trim();
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1400)}).catch(()=>{});
-}));
-
-// reveal + count-up
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  e.target.classList.add('in');io.unobserve(e.target);
-  e.target.querySelectorAll('[data-n]').forEach(n=>{
-    const t=+n.dataset.n,t0=performance.now();
-    (function f(now){const p=Math.min((now-t0)/1200,1);n.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
-  const nm=e.target.querySelector('.num');if(nm&&!RM)scramble(nm);
-}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-
-// headline word reveal (each word slides up out of a mask)
-document.querySelectorAll('h2').forEach(h=>{
-  let i=0;
-  (function walk(n){
-    [...n.childNodes].forEach(c=>{
-      if(c.nodeType===3){
-        const f=document.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach(t=>{
-          if(!t)return;
-          if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}
-          const w=document.createElement('span');w.className='w';
-          const x=document.createElement('span');x.className='wi';x.style.setProperty('--i',i++);x.textContent=t;
-          w.appendChild(x);f.appendChild(w);
-        });
-        c.replaceWith(f);
-      }else if(c.nodeType===1)walk(c);
-    });
-  })(h);
-});
-
-// table rows stagger in
-document.querySelectorAll('.tw tbody').forEach(b=>[...b.rows].forEach((r,i)=>r.style.setProperty('--i',i)));
-document.querySelectorAll('.nums div').forEach((d,i)=>d.style.setProperty('--i',i));
-
-// section number scramble
-function scramble(el){
-  const f=el.textContent,cs='01/#ABCDEFGHIJKLMNOPQRSTUVWXYZ',t0=performance.now(),D=900;
-  (function s(now){
-    const p=Math.min((now-t0)/D,1),k=Math.floor(p*f.length);
-    el.textContent=f.slice(0,k)+[...f.slice(k)].map(c=>c===' '||c==='/'?c:cs[Math.random()*cs.length|0]).join('');
-    if(p<1)requestAnimationFrame(s);else el.textContent=f;
-  })(t0);
-}
-
-// terminal typing
-const terms=[...document.querySelectorAll('.term')];
-terms.forEach(t=>{
-  const chars=[];
-  (function walk(n){[...n.childNodes].forEach(c=>{
-    if(c.nodeType===3){
-      const f=document.createDocumentFragment();
-      [...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;chars.push(s);f.appendChild(s)});
-      c.replaceWith(f);
-    }else if(c.nodeType===1&&c.tagName!=='BR'&&!c.classList.contains('copy'))walk(c);
-  })})(t);
-  t._chars=chars;
-  if(!RM)chars.forEach(c=>c.classList.add('h'));
-});
-function typeTerm(t){
-  if(t._done||RM)return;t._done=1;
-  const cs=t._chars;let i=0;
-  (function step(){
-    if(i>0)cs[i-1].classList.remove('cur');
-    if(i<cs.length){
-      cs[i].classList.remove('h');cs[i].classList.add('cur');i++;
-      setTimeout(step,cs[i-1].textContent===' '?8:14+Math.random()*24);
-    }else if(cs.length)cs[cs.length-1].classList.add('cur','blink');
-  })();
-}
-const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tio.unobserve(e.target);setTimeout(()=>typeTerm(e.target),250)}}),{threshold:.6});
-terms.forEach(t=>tio.observe(t));
-
-// project hover preview card
-const pk=document.getElementById('peek');
-if(HOVER&&!RM){
-  let px=0,py=0,tx=0,ty=0,on=false;
-  document.querySelectorAll('.row').forEach(r=>{
-    r.addEventListener('mouseenter',e=>{
-      pk.querySelector('b').textContent=r.dataset.k;
-      pk.querySelector('span').textContent='License: '+r.dataset.l;
-      pk.classList.add('on');
-      if(!on){px=tx=e.clientX;py=ty=e.clientY}on=true;
-    });
-    r.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
-    r.addEventListener('mouseleave',()=>pk.classList.remove('on'));
-  });
-  (function loop(){
-    px+=(tx-px)*.15;py+=(ty-py)*.15;
-    const x=Math.min(px+22,innerWidth-pk.offsetWidth-8),y=Math.min(py+22,innerHeight-pk.offsetHeight-8);
-    pk.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop);
-  })();
-}
-
-// magnetic buttons
-if(HOVER&&!RM)document.querySelectorAll('.btn').forEach(b=>{
-  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
-  b.addEventListener('mouseleave',()=>{b.style.transform=''});
-});
-
-// scroll progress + active nav link
-const prog=document.getElementById('prog'),ind=document.querySelector('.ind');
-const navLinks=[...document.querySelectorAll('.links a[href^="#"]')];
-const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
-function onScroll(){
-  const max=document.documentElement.scrollHeight-innerHeight;
-  prog.style.transform=`scaleX(${max>0?Math.min(scrollY/max,1):0})`;
-  let a=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=120)a=i});
-  navLinks.forEach((l,i)=>l.classList.toggle('act',i===a));
-  if(a<0)ind.style.opacity=0;
-  else{const l=navLinks[a];ind.style.opacity=1;ind.style.width=l.offsetWidth+'px';ind.style.transform=`translateX(${l.offsetLeft}px)`}
-}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
-// ticker speeds up with scroll
-if(!RM){
-  let x=0,lastY=scrollY,vel=0;
-  (function tick(){
-    const dy=scrollY-lastY;lastY=scrollY;vel+=(dy-vel)*.1;
-    const w=tk.scrollWidth/2;
-    x-=.6+vel*.5;
-    if(w>0){if(x<=-w)x+=w;if(x>0)x-=w}
-    tk.style.transform=`translateX(${x}px)`;requestAnimationFrame(tick);
-  })();
-}
-
-// particle field: drifting dashes that scatter away from the cursor
-(()=>{
-  const cv=document.getElementById('field'),ctx=cv.getContext('2d');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const css=getComputedStyle(document.documentElement);
-  let cols=[];
-  const readCols=()=>{cols=[css.getPropertyValue('--red').trim(),css.getPropertyValue('--ink').trim(),css.getPropertyValue('--green').trim(),css.getPropertyValue('--ink').trim()]};
-  readCols();window.__readCols=readCols;
-  let W,H,dpr,ps=[],m={x:-999,y:-999};
-  function size(){
-    dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
-    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    const n=Math.min(Math.floor(W*H/6500),220);
-    ps=Array.from({length:n},()=>{const x=Math.random()*W,y=Math.random()*H;
-      return{x,y,hx:x,hy:y,vx:0,vy:0,a:Math.random()*6.28,s:.4+Math.random()*1.2,ci:Math.random()*4|0,l:5+Math.random()*7,ph:Math.random()*6.28}});
-  }
-  addEventListener('resize',size);size();
-  const hero=cv.parentElement;
-  hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
-  hero.addEventListener('pointerleave',()=>{m.x=m.y=-999});
-  let t=0;
-  (function loop(){
-    t+=.008;ctx.clearRect(0,0,W,H);
-    for(const p of ps){
-      const tx=p.hx+Math.sin(t*p.s+p.ph)*18,ty=p.hy+Math.cos(t*p.s*.8+p.ph)*18;
-      let dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);
-      if(d<160){const f=(160-d)/160;p.vx+=dx/d*f*3.2;p.vy+=dy/d*f*3.2}
-      p.vx+=(tx-p.x)*.012;p.vy+=(ty-p.y)*.012;
-      p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;
-      const sp=Math.hypot(p.vx,p.vy);
-      const ang=sp>.3?Math.atan2(p.vy,p.vx):p.a+t*.4;
-      const len=p.l+sp*3;
-      ctx.strokeStyle=cols[p.ci];ctx.globalAlpha=.3+Math.min(sp*.15,.55);ctx.lineWidth=2;ctx.lineCap='round';
-      ctx.beginPath();ctx.moveTo(p.x-Math.cos(ang)*len/2,p.y-Math.sin(ang)*len/2);
-      ctx.lineTo(p.x+Math.cos(ang)*len/2,p.y+Math.sin(ang)*len/2);ctx.stroke();
-    }
-    ctx.globalAlpha=1;requestAnimationFrame(loop);
-  })();
-})();
-</script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

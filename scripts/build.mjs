@@ -5,11 +5,10 @@ const out = '_site';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 
-cpSync('index.html', `${out}/index.html`);
-for (const f of ['CNAME', 'favicon.ico', 'favicon.svg', 'robots.txt']) {
+for (const f of ['index.html', 'favicon.svg', 'og.png', 'robots.txt', 'CNAME', 'favicon.ico']) {
   if (existsSync(f)) cpSync(f, `${out}/${f}`);
 }
-for (const d of ['assets', 'images']) {
+for (const d of ['css', 'js', 'data', 'assets', 'images']) {
   if (existsSync(d)) cpSync(d, `${out}/${d}`, { recursive: true });
 }
 writeFileSync(`${out}/.nojekyll`, '');

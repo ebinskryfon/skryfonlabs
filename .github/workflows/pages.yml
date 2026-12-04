@@ -1,6 +1,8 @@
 name: Test, build and deploy to GitHub Pages
 
 on:
+  schedule:
+    - cron: '0 3 * * *'   # refresh GitHub data (stars, releases, contributors) daily
   push:
     branches: [main]
   pull_request:
@@ -35,10 +37,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Fetch GitHub data (authenticated, public repos only)
+        run: node scripts/fetch-github.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Stage site into _site
-        run: npm run build
+        run: npm run build:pages
       - name: Check built output
-        run: test -f _site/index.html
+        run: |
+          for f in index.html css/style.css js/main.js favicon.svg og.png; do
+            test -f "_site/$f" || { echo "missing _site/$f"; exit 1; }
+          done
+      - name: Install browser for end-to-end checks
+        run: |
+          npm install --no-save --no-package-lock playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - name: Browser checks (mobile overflow, header, tabs, theme, skip link)
+        run: node tests/e2e/responsive.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
